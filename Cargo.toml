@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 # No standard library or main function – bare-metal environment.
+[dependencies]
+linked_list_allocator = "0.10.5"
+
 [profile.dev]
 panic = "abort"
 opt-level = 2
