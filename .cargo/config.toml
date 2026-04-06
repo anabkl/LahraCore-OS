@@ -1,0 +1,9 @@
+[build]
+# Default compilation target: bare-metal AArch64 (no OS, no std).
+target = "aarch64-unknown-none"
+
+[target.aarch64-unknown-none]
+# Pass our custom linker script to the linker via rustc link args.
+rustflags = [
+    "-C", "link-arg=-Tlinker.ld",
+]

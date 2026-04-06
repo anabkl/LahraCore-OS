@@ -1,0 +1,16 @@
+[package]
+name = "lahracore-os"
+version = "0.1.0"
+edition = "2021"
+
+# No standard library or main function – bare-metal environment.
+[profile.dev]
+panic = "abort"
+opt-level = 2
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = false
