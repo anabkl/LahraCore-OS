@@ -66,4 +66,12 @@ SECTIONS
     . = ALIGN(16);
     . += 0x10000;
     stack_top = .;
+
+    /* -----------------------------------------------------------------------
+     * Heap – 1 MiB reserved immediately after the stack.
+     *   __heap_start and __heap_end are used by the Rust allocator init code.
+     * --------------------------------------------------------------------- */
+    __heap_start = .;
+    . += 0x100000;
+    __heap_end = .;
 }
